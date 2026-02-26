@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1a1a1a;
+      color: #00ff00;
+      margin: 0;
+    }
+    .header {
+      font-size: 14px;
+      font-weight: bold;
+      border-bottom: 1px solid #333;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .gauge {
+      width: 100%;
+      height: 8px;
+      background: #333;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress {
+      width: 65%; /* Simulated load */
+      height: 100%;
+      background: linear-gradient(90deg, #00ff00, #008800);
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid #00ff00;
+      color: #00ff00;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00ff00;
+      color: #000;
+    }
+    .status {
+      font-size: 10px;
+      color: #888;
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span>NETSTAT PRO v1.2</span>
+    <span style="color: #008800;">● ONLINE</span>
+  </div>
+
+  <div class="stat-row">
+    <span>Ping (ms)</span>
+    <span id="ping">14 ms</span>
+  </div>
+  <div class="stat-row">
+    <span>Download (Mbps)</span>
+    <span id="dl">248.4</span>
+  </div>
+
+  <div class="gauge">
+    <div class="progress"></div>
+  </div>
+
+  <button id="testBtn">RE-RUN DIAGNOSTICS</button>
+
+  <div class="status">
+    Node: US-EAST-INTERNAL | HWID: VERIFIED
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

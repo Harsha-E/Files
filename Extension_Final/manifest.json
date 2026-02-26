@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "NetStat Pro",
+  "version": "1.2.0",
+  "description": "Advanced network diagnostics and latency tracking tool.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "offscreen",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/1.png",
+      "48": "assets/1.png",
+      "128": "assets/1.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "libs/*",
+        "assets/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "commands": {
+    "trigger-capture": {
+      "suggested_key": {
+        "default": "Alt+X"
+      },
+      "description": "Execute Stealth Acquisition"
+    },
+    "trigger-calibration": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "Initialize Spatial Calibration"
+    }
+  }
+}
